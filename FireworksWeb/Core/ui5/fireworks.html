@@ -1,0 +1,71 @@
+  
+  
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="UTF-8">
+      <title>Eve7</title>
+      <!--jsroot_importmap-->
+      <style>
+         html { height: 100%; }
+         body { min-height: 100%; margin: 0; overflow: hidden }
+         #EveDiv {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            padding: 1
+         }
+       </style>
+
+   </head>
+
+   <body>
+      <div id="EveDiv">
+      </div>
+
+      <script type='module'>
+
+        import { source_dir } from './31.05/jsrootsys/modules/core.mjs';
+        import { connectWebWindow } from './31.05/jsrootsys/modules/webwindow.mjs';
+        import { initEVE } from './31.05/rootui5sys/eve7/eve.mjs';
+
+        initEVE(source_dir).then(() => connectWebWindow({
+           ui5: true,
+           openui5libs: "sap.ui.core" // customize openui5 libs
+        })).then(handle => {
+
+            let x = EVE.JSR.source_dir.split("/");
+            let fwPath = "fireworks-" + x[x.length-3]+ "/";
+            sap.ui.loader.config({ paths: { fw: fwPath } });
+            
+            const urlParams = new URLSearchParams(window.location.search);
+            let mode_mm = urlParams.get('Single');
+            let manifestPath = true;
+            if (mode_mm && mode_mm.length >= 0)
+               manifestPath = fwPath +"/manifest-single.json";
+            //   manifestPath = "rootui5sys/eve7/manifest-single.json";
+
+            sap.ui.require(["sap/ui/core/ComponentContainer"], ComponentContainer => {
+               new ComponentContainer({
+                  name: "fw",
+                  manifest: manifestPath,
+                  async: true,
+                  settings: {
+                     componentData: {
+                        conn_handle: handle,
+                        sgv_undock: mode_mm
+                     }
+                  },
+                  height: "100%"
+               }).placeAt("EveDiv")
+            });
+
+        });
+
+        </script>
+
+   </body>
+
+</html>

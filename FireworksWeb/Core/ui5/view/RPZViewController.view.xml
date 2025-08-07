@@ -1,0 +1,56 @@
+<mvc:View
+    controllerName="fw.controller.RPZViewController"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m"
+    class="sapUiSizeCompact"
+    >
+
+   <Dialog title="test" class="sapUiSizeCompact" id="viewController" draggable="true" resizable="true" >
+
+    <customHeader>
+        <Bar>
+            <contentMiddle>
+                <Title id="vname" text="RPZ View Controller" />
+            </contentMiddle>
+        </Bar>
+    </customHeader>
+    <IconTabBar class="fwIconTab" headerMode="Inline" >
+    <items>
+		<IconTabFilter text="Style" icon="sap-icon://edit">
+           <content>
+           <l:VerticalLayout >
+            <CheckBox text="Black Background" id="blackbg" select="blackBackground"/>
+            <CheckBox text="Event Label" id="eventLabel" selected="{/showEventLabel}" select="showEventLabel"/>
+            <CheckBox text="DrawAxis" id="drawAxis" selected="{/drawAxis}" select="drawAxis"/>
+            <!--CheckBox text="Line Width" selected="{/ecalBarrel}" id="lineWidth" select="setLineWidth"/>
+            <l:HorizontalLayout>
+            <Text text="lineWidth" class="sapUiTinyMargin"/>
+            <StepInput width="30px" value="2" max="5" min="1" id="lw"/>
+            </l:HorizontalLayout-->
+           </l:VerticalLayout>
+           </content>
+        </IconTabFilter>
+		<IconTabFilter text="Geometry" icon="sap-icon://add"  >
+           <content>
+           <l:VerticalLayout >
+            <CheckBox text="show Pixel Barrel" selected="{/pixelBarrel}" select="showPixelBarrel"/>
+            <CheckBox text="show Pixel Endcap" selected="{/pixelEndcap}" select="showPixelEndcap"/>
+            <CheckBox text="show Tracker Barrel"  selected="{/trackerBarrel}" select="showTrackerBarrel"/>
+            <CheckBox text="show Tracker Endcap" selected="{/trackerEndcap}" select="showTrackerEndcap"/>
+            <CheckBox text="show RPC Endcap" selected="{/rpcEndcap}" select="showRpcEndcap"/>
+            <CheckBox text="show GEM" selected="{/gem}" select="showGEM"/>
+            <CheckBox text="show ME0" selected="{/meo}" select="showME0"/>
+            <CheckBox text="show MTD Endcap" selected="{/MtdEndcap}" select="showMtdEndcap"/>
+           </l:VerticalLayout>
+           </content>
+        </IconTabFilter>
+    </items>
+    </IconTabBar>
+    <endButton>
+        <Button text="Close" tooltip="Close dialog (or press Esc key)"  press="onClose"/>
+    </endButton>
+   </Dialog>
+</mvc:View>

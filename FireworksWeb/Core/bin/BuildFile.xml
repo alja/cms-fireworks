@@ -1,0 +1,16 @@
+<bin name="cmsShowWeb.exe" file="cmsShow.cc">
+ <use name="rootrint"/>
+ <use name="FireworksWeb/Core"/>
+ <lib name="ROOTEve"/>
+ <lib name="Geom"/>
+<lib name="EG"/>
+<lib name="ROOTWebDisplay"/>
+</bin>
+<bin name="cmsShowWebService.exe" file="srvCmsShow.cc">
+ <use name="rootrint"/>
+ <use name="FireworksWeb/Core"/>
+ <lib name="ROOTEve"/>
+ <lib name="Geom"/>
+<lib name="EG"/>
+<lib name="ROOTWebDisplay"/>
+</bin>

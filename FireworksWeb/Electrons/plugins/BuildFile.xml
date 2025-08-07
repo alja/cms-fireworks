@@ -1,0 +1,15 @@
+<library name="FireworksWebElectronsPlugins" file="*.cc">
+ <use name="DataFormats/EcalDetId"/>
+ <use name="DataFormats/EgammaCandidates"/>
+ <use name="DataFormats/EgammaReco"/>
+ <use name="DataFormats/GsfTrackReco"/>
+ <use name="FireworksWeb/Calo"/>
+ <use name="FireworksWeb/Candidates"/>
+ <use name="FireworksWeb/Core"/>
+ <use name="FireworksWeb/Electrons"/>
+ <use name="FireworksWeb/Tracks"/>
+ <use name="rootphysics"/>
+ <lib name="Geom"/>
+ <lib name="ROOTEve"/>
+ <flags EDM_PLUGIN="1"/>
+</library>
