@@ -1,0 +1,20 @@
+<library name="FireworksWebTracksPlugins" file="*.cc">
+ <use name="DataFormats/BeamSpot"/>
+ <use name="DataFormats/Common"/>
+ <use name="DataFormats/DetId"/>
+ <use name="DataFormats/Scalers"/>
+ <use name="DataFormats/SiPixelCluster"/>
+ <use name="DataFormats/SiPixelDigi"/>
+ <use name="DataFormats/SiStripCluster"/>
+ <use name="DataFormats/SiStripDigi"/>
+ <use name="DataFormats/TrackReco"/>
+ <use name="DataFormats/TrackingRecHit"/>
+ <use name="DataFormats/GeometrySurface"/>
+ <use name="FireworksWeb/Core"/>
+ <use name="FireworksWeb/Tracks"/>
+ <use name="FireworksWeb/Calo"/>
+ <use name="rootphysics"/>
+ <lib name="Geom"/>
+ <lib name="ROOTEve"/>
+ <flags EDM_PLUGIN="1"/>
+</library>

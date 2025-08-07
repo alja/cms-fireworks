@@ -1,0 +1,29 @@
+<mvc:View
+    controllerName="fw.controller.FireworksSummary"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:l="sap.ui.layout"
+    xmlns="sap.m"
+    class="sapUiSizeCompact">
+	<FlexBox height="100%" id="sumSplitter" direction="Column" fitContainer="true" alignItems="Inherit" >
+    <Tree id="tree" width="95%"
+          toggleOpenState="onToggleOpenState"
+          class="sapUiSizeCompact sapUiTinyMargin">
+	       <headerToolbar>
+				<OverflowToolbar >
+					<Button  id="addCollection"  type="Emphasized"
+            press="addCollection"
+            width="100%"
+						text="Add Collections"
+						tooltip="Serarch available EDM collections">
+            <layoutData>
+				      <OverflowToolbarLayoutData priority="High" shrinkable="false" />
+			      </layoutData>
+          </Button>
+				</OverflowToolbar>
+        </headerToolbar>
+    </Tree>
+    </FlexBox>
+</mvc:View>

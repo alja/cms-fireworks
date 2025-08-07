@@ -1,0 +1,92 @@
+{
+    "sap.app": {
+        "id": "fw"
+    },
+    "sap.ui5": {
+        "rootView": {
+            "viewName": "fw.view.MainMain",
+            "type": "XML",
+            "async": true,
+            "id": "Eve7"
+        },
+        "resources": {
+            "css": [
+                {
+                  "uri": "css/eve.css"
+                }
+              ]
+        },
+        "dependencies": {
+            "libs": {
+                "sap.ui.core": {},
+                "sap.ui.commons": {},
+                "sap.ui.layout": {},
+                "sap.m": {},
+                "sap.uxap": {},
+                "sap.ui.table": {}
+            }
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.m.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "fw.view",
+                "controlAggregation": "pages",
+                "controlId": "myApp"
+            },
+            "routes": [{
+                "name": "Default",
+                "pattern": "",
+                "target": ["Main"]
+            }, {
+                "name": "View",
+                "pattern": "view/:viewName:",
+                "target": ["GL"]
+            },{
+                "name": "Lego",
+                "pattern": "lego/:viewName:",
+                "target": ["Lego"]
+            },{
+                "name": "Table",
+                "pattern": "table/:viewName:",
+                "target": ["Table"]
+            },{
+                "name": "TriggerTable",
+                "pattern": "triggertable/:viewName:",
+                "target": ["TriggerTable"]
+            }],
+            "targets": {
+                "Main": {
+                    "transition": "slide",
+                    "clearAggregation": false,
+                    "viewName": "FireworksMain"
+                },
+                "GL": {
+                    "transition": "slide",
+                    "clearAggregation": false,
+                    "viewName": "GL",
+                    "viewPath": "rootui5.eve7.view" 
+                },
+                "Lego": {
+                    "transition": "slide",
+                    "viewPath": "rootui5.eve7.view", 
+                    "clearAggregation": false,
+                    "viewName": "Lego"
+                },
+                "Table": {
+                    "transition": "slide",
+                    "viewPath": "rootui5.eve7.view", 
+                    "clearAggregation": false,
+                    "viewName": "EveTable"
+                },
+                "TriggerTable": {
+                    "transition": "slide",
+                    "viewPath": "fw.view", 
+                    "clearAggregation": false,
+                    "viewName": "TriggerTable"
+                }
+            }
+        }
+    }
+}

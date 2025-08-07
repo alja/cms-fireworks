@@ -1,0 +1,7 @@
+<library name="FireworksWebCandidatesPlugins" file="*.cc">
+ <use name="DataFormats/Candidate"/>
+ <use name="FireworksWeb/Candidates"/>
+ <use name="FireworksWeb/Core"/>
+ <lib name="ROOTEve"/>
+ <flags EDM_PLUGIN="1"/>
+</library>

@@ -1,0 +1,160 @@
+<mvc:View height="100%" class="sapUiSizeCompact"
+          controllerName="fw.controller.FireworksMain"
+          xmlns="sap.m"
+          xmlns:mvc="sap.ui.core.mvc"
+          xmlns:l="sap.ui.layout"
+          xmlns:commons="sap.ui.commons">
+  <Page showNavButton="false" showFooter="false" enableScrolling="false"
+        showHeader="true" id="CanvasMainPage"  titleAlignment="Center" class="sapUiSizeCompact">
+        <!--custom header top row-->
+    <customHeader>
+      <Bar id="otb1">
+        <contentLeft>
+                  <Button text="SaveConfig" id="saveConfig" tooltip="Save Fireworks configuration to a file" press="saveConfigurationToFileOnServer"/>
+          <!--MenuButton text="Save Configuration" type="Transparent"  >
+            <menu>
+              <Menu id="menuEditId">
+                <items>
+                  <MenuItem text="Save Configuration As"  press="saveConfigurationToFileOnServer"/>
+                  <MenuItem text="Downlaod Configuration"  press="downloadConfiguration">
+                </items>
+              </Menu>
+            </menu>
+          </MenuButton-->
+          <!-- Common Prefrences -->
+            <Button id="fwedit" text="Edit" type="Transparent" tooltip="common prefrence dialog" press="showPreferences">
+            <!--menu>
+               <Menu   itemSelected="showPreferences">
+                        <MenuItem text="Common Prefrences" />
+               </Menu>
+            </menu-->
+            </Button>
+            <!-- View-->
+
+          <MenuButton text="Views" type="Transparent" tooltip="Show/Hide views" enabled="true">
+            <menu>
+              <Menu itemSelected="onViewMenuActionTmp" id="menuViewId">
+              </Menu>
+            </menu>
+          </MenuButton>
+
+          <Button id="invMassBtn" text="InvMassDialog" type="Transparent"
+              press="onPressInvMass"/>
+
+        </contentLeft>
+        <contentMiddle>
+      <Label id="runLabel" text="Run " class="sapUiLargeMarginRight"/>
+      <Input id="runInput" width="7em" submit="goToEvent" class="sapUiTinyMargin"/>
+      <Label id="lumiLabel" text="Lumi " />
+      <Input id="lumiInput" width="5em" submit="goToEvent" class="sapUiTinyMargin"/>
+      <Label id="event" text="Event "/>
+      <Input id="eventInput" width="7em" submit="goToEvent" class="sapUiTinyMargin"/>
+        </contentMiddle>
+        <contentRight>
+         <FormattedText id="centerTitle"  htmlText="CMSSW Client Alive" />
+          <Button id="logButton"
+                  text="Log" press="showFWLog"/>
+          <MenuButton text="Help" type="Default"  enabled="true"  >
+            <menu>
+              <Menu>
+                <items>
+                  <MenuItem text="User Guide" press="userGuide" />
+                  <MenuItem text="Troubleshooting" press="troubleshoot" />
+                  <MenuItem text="Contact"  press="showMailAddress"  />
+                </items>
+              </Menu>
+            </menu>
+          </MenuButton>
+        </contentRight>
+      </Bar>
+    </customHeader>
+    <!--subheader row -->
+    <subHeader>
+    <!-- contentLeft -->
+	<OverflowToolbar id="otb2" >
+
+      <Button id="beginEvent" icon="sap-icon://media-rewind"
+              tooltip="First Event" press="firstEvent" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="High" shrinkable="true" />
+			</layoutData>
+      </Button>
+
+      <Button id="prevEvent" icon="sap-icon://media-reverse"
+              tooltip="Previous Event" press="prevEvent" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="High" shrinkable="true" />
+			</layoutData>
+      </Button>
+
+      <Button id="nextEvent" icon="sap-icon://media-play" tooltip="Next Event" press="nextEvent" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="High" shrinkable="true" />
+			</layoutData>
+      </Button>
+
+      <Button id="endEvent" icon="sap-icon://media-forward"
+              tooltip="Last Event" press="lastEvent" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="High" shrinkable="true" />
+			</layoutData>
+      </Button>
+
+       <Label text="AutoPlay:" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="Disappear" shrinkable="true" minWidth="40px" />
+			</layoutData>
+       </Label>
+
+      <CheckBox id="autoplayId"  class="sapUiNoMarginRight" select="autoplay">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="Low" shrinkable="true" minWidth="40px" />
+			</layoutData>
+      </CheckBox>
+
+      <Slider id="playdelayId" value="1"  min="1" max="10" tooltip="Dealy in seconds" width="6em" change="playdelay" showAdvancedTooltip="true" class="sapUiNoMargin">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="Disappear" shrinkable="true" minWidth="40px" />
+			</layoutData>
+      </Slider>
+
+        <!-- contentMiddle Event Filter-->
+      <ToolbarSpacer  />
+         <CheckBox id="enableFilter" text="EnableFilter" select="enableFilter" >
+			<layoutData>
+				<OverflowToolbarLayoutData priority="Disappear" shrinkable="true" minWidth="40px" />
+			</layoutData>
+      </CheckBox>
+
+         <Button id="eventFilter" text="FilterDialog" press="eventFilterShow">
+			<layoutData>
+				<OverflowToolbarLayoutData priority="High" shrinkable="true" minWidth="40px" />
+			</layoutData>
+         </Button>
+
+      <!-- contentRight Data Info -->
+      <ToolbarSpacer />
+      <Label id="fileName" text="__________________________________" textAlign="End">
+      	<layoutData>
+				<OverflowToolbarLayoutData priority="Low" shrinkable="true" minWidth="300px" maxWidth="300px"/>
+			</layoutData>
+      </Label>
+      <Label  id="fileNav" text="[__/____]"  >
+      	<layoutData>
+				<OverflowToolbarLayoutData priority="Low" shrinkable="true" minWidth="60px"/>
+			</layoutData>
+      </Label>
+      </OverflowToolbar>
+    </subHeader>
+    <content>
+      <l:Splitter orientation="Horizontal" id="MainAreaSplitter">
+        <l:contentAreas>
+          <mvc:XMLView id="Summary" viewName="fw.view.FireworksSummary" height="100%">
+            <mvc:layoutData><l:SplitterLayoutData size="25%"/></mvc:layoutData>
+          </mvc:XMLView>
+        </l:contentAreas>
+      </l:Splitter>
+    </content>
+  </Page>
+</mvc:View>
+

@@ -1,0 +1,9 @@
+<library name="FireworksWebGenParticlePlugins" file="*.cc">
+ <use name="DataFormats/HepMCCandidate"/>
+ <use name="FireworksWeb/Candidates"/>
+ <use name="FireworksWeb/Core"/>
+ <use name="rootcore"/>
+ <lib name="EG"/>
+ <lib name="ROOTEve"/>
+ <flags EDM_PLUGIN="1"/>
+</library>
